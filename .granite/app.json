@@ -1,0 +1,1 @@
+{"appName":"literacy-test","permissions":[],"_metadata":{"runtimeVersion":"0.72.6","bundleFiles":["bundle.ios.0_72_6.js","bundle.ios.0_72_6.js.map","bundle.android.0_72_6.js","bundle.android.0_72_6.js.map"],"deploymentId":"019b727e-5134-774d-8395-dd81ee23f463","packageJson":{"dependencies":{"@apps-in-toss/web-framework":"1.6.2"},"devDependencies":{"vite":"5.4.21"}}}}

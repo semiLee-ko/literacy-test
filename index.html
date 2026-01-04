@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>생존 문해력 테스트</title>
+    <!-- Bedrock SDK (AppInToss) -->
+    <link rel="stylesheet" href="src/styles.css">
+    <script type="module" src="src/main.js"></script>
+</head>
+
+<body>
+
+    <!-- 1. Intro Screen -->
+    <div id="intro-screen" class="screen active">
+        <div class="intro-icon">
+            <svg class="svg-icon" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="M15 15L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M10 7V13M7 10H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+        </div>
+        <h1 class="intro-title"><span class="highlight serif">생존 문해력</span><br>테스트</h1>
+        <p class="intro-desc">당신의 눈은 건강합니까?<br>대한민국 상위 1%에 도전하세요.</p>
+        <button id="btn-start" class="btn">테스트 시작하기</button>
+    </div>
+
+    <!-- 2. Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+        <div class="top-bar">
+            <span id="quiz-progress" class="progress">1 / 10</span>
+            <span id="quiz-timer" class="timer">
+                <svg class="svg-icon timer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="13" r="9" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 13V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M12 13L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M9 2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </span>
+        </div>
+        <div class="progress-bar-container">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="passage-card">
+            <div class="passage-header">
+                <span id="category-badge" class="category-tag">금융</span>
+                <span id="difficulty-badge" class="difficulty-tag">하</span>
+            </div>
+            <div id="passage-text">
+                <!-- Passage text injected here -->
+            </div>
+        </div>
+
+        <h2 id="question-text" class="question-text">
+            <!-- Question text injected here -->
+        </h2>
+
+        <div id="options-container" class="options-grid">
+            <!-- Options injected here -->
+        </div>
+
+        <button id="btn-prev" class="nav-arrow nav-arrow-left">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <button id="btn-next" class="nav-arrow nav-arrow-right">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- 3. Loading Screen -->
+    <div id="loading-screen" class="screen">
+        <div class="loader"></div>
+        <h3>생존 확률 분석 중...</h3>
+        <p>
+            영수증 출력 중...
+            <svg class="svg-icon receipt-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                style="display: inline-block; vertical-align: middle; margin-left: 4px;">
+                <path d="M4 4H20V22L18 20L16 22L14 20L12 22L10 20L8 22L6 20L4 22V4Z" stroke="currentColor"
+                    stroke-width="2" stroke-linejoin="round" />
+                <path d="M8 8H16M8 12H16M8 16H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+        </p>
+    </div>
+
+    <!-- 4. Result Screen -->
+    <div id="result-screen" class="screen">
+        <div class="receipt-container">
+            <div class="result-header">
+                <h2>2025 생존 문해력<br>성적표</h2>
+                <p id="result-timestamp" class="timestamp">2025.12.31 16:30 발행</p>
+            </div>
+
+            <div class="score-area">
+                <div id="score-val" class="big-score">90점</div><br>
+                <div id="grade-val" class="grade-badge">생존 만렙 변호사 ⚖️</div>
+            </div>
+
+            <div class="info-grid">
+                <p>소요 시간: <span id="final-time">04:30</span></p>
+                <!-- Radar chart placeholder -->
+                <div class="chart-container">
+                    <!-- Pie Chart injected by JS -->
+                </div>
+            </div>
+
+            <p style="text-align: center; color: #888; font-size: 14px;">결과를 친구에게 공유해보세요.</p>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button id="btn-share" class="btn">성적표 공유하기</button>
+            <button id="btn-review" class="btn btn-secondary">오답 노트 확인</button>
+        </div>
+        <button id="btn-retry" class="btn btn-secondary" style="margin-top: 10px;">다시 테스트하기</button>
+    </div>
+
+    <!-- 5. Review Modal -->
+    <div id="review-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>오답 노트</h2>
+                <button id="btn-close-review" class="btn-close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div id="review-list" class="review-list">
+                <!-- Review items injected here -->
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

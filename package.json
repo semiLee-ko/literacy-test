@@ -1,0 +1,26 @@
+{
+    "name": "literacy-test",
+    "version": "1.0.0",
+    "description": "생존 문해력 테스트 - 대한민국 상위 1%에 도전하세요",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "granite dev",
+        "build": "granite build",
+        "deploy": "ait deploy"
+    },
+    "keywords": [
+        "appentos",
+        "mini-app",
+        "quiz"
+    ],
+    "author": "User",
+    "license": "ISC",
+    "type": "module",
+    "devDependencies": {
+        "vite": "^5.2.0"
+    },
+    "dependencies": {
+        "@apps-in-toss/web-framework": "^1.5.2"
+    }
+}
